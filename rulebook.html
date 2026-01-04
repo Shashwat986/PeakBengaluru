@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peak Bengaluru - Rulebook & Survival Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --auto-yellow: #FFD700;
+            --forest-green: #228B22;
+            --tech-black: #1a1a1a;
+            --circuit-grey: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--tech-black);
+            background-color: #fff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Main container simulating an A5 booklet page */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            border: 4px solid var(--tech-black);
+            padding: 20px;
+            position: relative;
+            background-image:
+                linear-gradient(to right, var(--circuit-grey) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--circuit-grey) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Decorative Circuit Borders */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -10px; left: 20px; right: 20px; height: 4px;
+            background: var(--forest-green);
+            border-bottom: 2px dashed var(--auto-yellow);
+        }
+        .container::after {
+            content: '';
+            position: absolute;
+            bottom: -10px; left: 20px; right: 20px; height: 4px;
+            background: var(--auto-yellow);
+            border-top: 2px dashed var(--forest-green);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Roboto Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        h1.title {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            text-align: center;
+            color: var(--tech-black);
+            text-shadow: 3px 3px 0px var(--auto-yellow), -2px -2px 0px var(--forest-green);
+        }
+
+        p.subtitle {
+            text-align: center;
+            font-family: 'Roboto Mono', monospace;
+            font-weight: bold;
+            margin-top: 0;
+            border-bottom: 3px double var(--tech-black);
+            padding-bottom: 15px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 2px solid var(--tech-black);
+            background: #fff;
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.1);
+        }
+
+        h2.section-header {
+            background: var(--tech-black);
+            color: var(--auto-yellow);
+            padding: 5px 10px;
+            margin: -15px -15px 15px -15px;
+            display: inline-block;
+            border-bottom: 3px solid var(--forest-green);
+        }
+
+        .highlight-box {
+            background-color: #f0f0f0;
+            border-left: 5px solid var(--forest-green);
+            padding: 15px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        /* Gameplay Steps Styling */
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed var(--circuit-grey);
+            padding-bottom: 10px;
+        }
+        .step-number {
+            background: var(--auto-yellow);
+            color: var(--tech-black);
+            font-family: 'Roboto Mono', monospace;
+            font-weight: bold;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 15px;
+            border: 2px solid var(--tech-black);
+            flex-shrink: 0;
+        }
+
+        /* Credit Section Styling */
+        .credit-section {
+            text-align: center;
+            margin-top: 30px;
+            border-top: 3px double var(--tech-black);
+            padding-top: 20px;
+        }
+        .qr-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            background: #f9f9f9;
+            padding: 15px;
+            border: 2px dashed var(--tech-black);
+        }
+        .qr-code-img {
+            width: 120px;
+            height: 120px;
+            border: 3px solid var(--tech-black);
+            /* Using a placeholder API for the QR code for immediate rendering */
+            background-image: url('https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://gemini.google.com');
+            background-size: cover;
+        }
+        .qr-text {
+            font-family: 'Roboto Mono', monospace;
+            text-align: left;
+        }
+
+        /* Print specific adjustments */
+        @media print {
+            .container { max-width: 100%; }
+            /* Ensure background colors/images print */
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .section { break-inside: avoid; box-shadow: none; border: 2px solid #000; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="title">
+        <img src="logo_header.png" width="400">
+    </h1>
+    <p class="subtitle">Official Rulebook & Survival Guide v1.0</p>
+
+    <div class="section">
+        <h2 class="section-header">// 404: EFFORT NOT FOUND</h2>
+        <p>Welcome to the chaos. You are holding a party game dedicated to the beautiful, frustrating, glitchy reality of India's silicon valley.</p>
+
+        <div class="highlight-box">
+            <strong>SYSTEM ORIGIN STORY:</strong><br>
+            This entire game—every absurd prompt, every painful answer, and even the pixelated auto-rickshaw logo—was generated by <strong>Shashwat</strong> (the 'idea guy' who prompted once) and <strong>Gemini 3 Pro</strong> (the AI that did 99% of the actual work while sipping virtual filter coffee).
+            <br><br>
+            Minimal human input. Maximum AI output. That is truly Peak Bengaluru.
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-header">// THE PAYLOAD (COMPONENTS)</h2>
+        <ul>
+            <li><strong>30 GREEN CARDS (Prompts):</strong> The bugs in the system. The incomplete sentences. The existential crises.</li>
+            <li><strong>70 YELLOW CARDS (Answers):</strong> The patches that don't quite work. The punchlines. The things you shouldn't say in an HR meeting.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2 class="section-header">// BOOTING UP (SETUP)</h2>
+        <ol>
+            <li>Separate the <strong>Green</strong> and <strong>Yellow</strong> decks. Shuffle them like you're trying to hide losses in a pitch deck.</li>
+            <li>Deal <strong>7 Yellow Cards</strong> to every player. Keep them hidden (like your actual CTC).</li>
+            <li>Choose a starting player to be the <strong>"CEO"</strong> (Card Czar).
+                <br><em>Suggestion: The person with the lowest phone battery, or whoever arrived latest due to "unexpected traffic."</em></li>
+        </ol>
+    </div>
+
+    <div class="section">
+        <h2 class="section-header">// THE INFINITE LOOP (GAMEPLAY)</h2>
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <div>The current <strong>CEO</strong> draws one <strong>Green Card</strong> and reads it aloud to the group.</div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <div>Everyone else looks at their hand and chooses the funniest, weirdest, or most offensive <strong>Yellow Card</strong> to fill in the blank. Pass it face-down to the CEO.</div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <div>The CEO shuffles the played Yellow Cards (to remove bias, unlike VC funding) and reads each one aloud combined with the Green Card prompt.</div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">4</div>
+            <div>The CEO picks their favorite combination. The player who submitted that Yellow Card wins the round and keeps the Green Card as a "Funding Round" point.</div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">5</div>
+            <div>Everyone draws back up to 7 Yellow Cards. The role of CEO rotates to the left (clockwise). Repeat until bored or the police arrive due to noise complaints.</div>
+        </div>
+    </div>
+
+    <div class="section" style="text-align: center; border-color: var(--forest-green);">
+        <h2 class="section-header" style="background: var(--forest-green); color: #fff;">// EXIT STRATEGY (WINNING)</h2>
+        <p style="font-weight: bold; font-size: 1.2rem;">The first player to secure 7 Green Cards wins the game.</p>
+        <p>(They are immediately eligible for a Forbes 30 Under 30 nomination.)</p>
+    </div>
+
+    <div class="credit-section">
+        <p style="font-weight: bold; margin-bottom: 5px;">Want to build your own low-effort empire?</p>
+        <p style="margin-top: 0;">Scan to meet the real brains behind this operation.</p>
+
+        <div class="qr-container">
+            <div class="qr-code-img"></div>
+            <div class="qr-text">
+                <strong>POWERED BY<br>GEMINI</strong><br>
+                <span style="font-size: 0.8rem;">gemini.google.com</span><br>
+                <span style="color: var(--forest-green); font-weight: bold;">>>> BUILD_THE_FUTURE</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
